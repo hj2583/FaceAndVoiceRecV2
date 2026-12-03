@@ -18,6 +18,6 @@ alembic>=1.13,<2
 psycopg[binary]>=3.2,<4
 pytest>=8.0
 python-dotenv>=1.0,<2
-transformers
+transformers>=4.25,<5
 numba
-flair
+flair==0.15.1
