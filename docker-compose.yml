@@ -36,6 +36,7 @@ services:
       DATABASE_HOST: postgres
       QDRANT_URL: http://qdrant:6333
       QDRANT_API_KEY: ""
+      TRANSCRIPT_REFINEMENT_URL: ${DOCKER_REFINEMENT_URL:-http://host.docker.internal:11434}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
