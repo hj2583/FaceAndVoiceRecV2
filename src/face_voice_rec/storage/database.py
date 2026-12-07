@@ -61,6 +61,14 @@ def _postgres_sql(statement):
             in_double_quote = not in_double_quote
         elif character == "?" and not in_single_quote and not in_double_quote:
             translated.append("%s")
+        elif character == ":" and not in_single_quote and not in_double_quote:
+            # SQLite ":name" placeholders become psycopg "%(name)s"; "::" casts are kept.
+            named = re.match(r":([A-Za-z_]\w*)", statement[index:])
+            if named and (index == 0 or statement[index - 1] != ":"):
+                translated.append(f"%({named.group(1)})s")
+                index += len(named.group(0))
+                continue
+            translated.append(character)
         else:
             translated.append(character)
         index += 1

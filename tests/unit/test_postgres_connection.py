@@ -38,6 +38,14 @@ def test_postgres_sql_translates_qmark_placeholders_outside_quoted_strings():
     )
 
 
+def test_postgres_sql_translates_named_placeholders_but_not_casts_or_literals():
+    statement = "INSERT INTO t(a, b) VALUES (:person_id, ':literal') RETURNING b::text"
+
+    assert _postgres_sql(statement) == (
+        "INSERT INTO t(a, b) VALUES (%(person_id)s, ':literal') RETURNING b::text"
+    )
+
+
 def test_postgres_sql_translates_sqlite_ignore_insert():
     statement = "INSERT OR IGNORE INTO persons(name) VALUES (?)"
 
